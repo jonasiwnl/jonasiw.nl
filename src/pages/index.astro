@@ -1,35 +1,156 @@
----
-import Layout from "../layouts/Layout.astro";
-import ContactCard from "../components/ContactCard.astro";
-import "../styles/index.css";
----
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/ico" href="/favicon.ico" />
+		<meta name="theme-color" content="#faf3e3" />
+		<title>jonasiwnl</title>
+	</head>
+	<body>
+		<header>
+			<button type="button" aria-label="Toggle color theme" aria-pressed="true">Jonas Groening</button>
+		</header>
+		<main>
+			<p>
+				Hello! I'm a Codepoint Fellow at <a href="https://shv.com" target="_blank">Sutter Hill Ventures</a>, currently researching and building distributed systems for agents at <a href="https://reve.art/" target="_blank">Reve</a>. I graduated last May from the <a href="https://umich.edu/" target="_blank">University of Michigan</a>.
+			</p>
+			<p>
+				Previously, I worked at <a href="https://glean.com" target="_blank">Glean</a> and other startups, writing software across infrastructure and security. Some public
+				projects are <a href="https://github.com/gleanwork/glean-proxy" target="_blank">GleanProxy</a> and <a href="https://www.vectra.ai/blog/we-just-made-the-vectra-ai-platform-even-better" target="_blank">Improvements to the Vectra AI platform</a>.
+			</p>
+			<p>---</p>
+			<h2>Media I like</h2>
+			<ul>
+				<li><a href="https://store.steampowered.com/app/1150690/OMORI/" target="_blank">OMORI</a> by OMOCAT</li>
+				<li><a href="https://www.goodreads.com/book/show/762476.Kokoro" target="_blank">Kokoro</a> by Natsume Sōseki</li>
+				<li><a href="https://www.imdb.com/title/tt0353969/" target="_blank">Memories of Murder</a> directed by Bong Joon-ho</li>
+				<li><a href="https://www.goodreads.com/book/show/6288.The_Road" target="_blank">The Road</a> by Cormac McCarthy</li>
+			</ul>
+			<p>---</p>
+			<h2>Technical writing I like</h2>
+			<ul>
+				<li><a href="https://www.primeintellect.ai/blog/on-the-nature-of-the-swarm" target="_blank">On the Nature of the Swarm</a> by Konstantin Dunas</li>
+				<li><a href="https://people.kernel.org/monsieuricon/creepy-crawlies" target="_blank">Creepy Crawlies</a> by Konstantin Ryabitsev</li>
+				<li><a href="https://bchess.github.io/k8s-1m/" target="_blank">k8s-1m</a> by Ben Chess</li>
+			</ul>
+			<p>---</p>
+			<p class="contact">
+				am9uYXNncm9lbmluZzBAZ21haWwuY29t
+				<a href="https://github.com/jonasiwnl" target="_blank">GitHub</a>
+			</p>
+		</main>
+		<script>
+			const button = document.querySelector("button")!;
+			button.addEventListener("click", () => {
+				const dark = document.documentElement.dataset.theme !== "dark";
+				document.documentElement.dataset.theme = dark ? "dark" : "light";
+				button.setAttribute("aria-pressed", String(!dark));
+			});
+		</script>
+	</body>
+</html>
 
-<Layout title="jonasiwnl">
-	<div class="content-stack w-full mb-7 mt-6">
-		<!-- <h1 class="pb-3 text-2xl underline">about</h1> -->
-		<p>
-			Hello! I'm a Codepoint Fellow at <a href="https://shv.com" target="_blank">Sutter Hill Ventures</a>, currently researching and building distributed systems for agents at <a href="https://reve.art/" target="_blank">Reve</a>. I graduated last May from the <a href="https://umich.edu/" target="_blank">University of Michigan</a>.
-		</p>
-		<p>
-			Previously, I worked at <a href="https://glean.com" target="_blank">Glean</a> and other startups, writing software across infrastructure and security. Some public
-			projects are <a href="https://github.com/gleanwork/glean-proxy" target="_blank">GleanProxy</a> and <a href="https://www.vectra.ai/blog/we-just-made-the-vectra-ai-platform-even-better" target="_blank">Improvements to the Vectra AI platform</a>.
-		</p>
-		<p>---</p>
-		<h2>Media I like</h2>
-		<ul>
-			<li><a href="https://store.steampowered.com/app/1150690/OMORI/" target="_blank">OMORI</a> by OMOCAT</li>
-			<li><a href="https://www.goodreads.com/book/show/762476.Kokoro" target="_blank">Kokoro</a> by Natsume Sōseki</li>
-			<li><a href="https://www.imdb.com/title/tt0353969/" target="_blank">Memories of Murder</a> directed by Bong Joon-ho</li>
-			<li><a href="https://www.goodreads.com/book/show/6288.The_Road" target="_blank">The Road</a> by Cormac McCarthy</li>
-		</ul>
-        <p>---</p>
-        <h2>Technical writing I like</h2>
-        <ul>
-            <li><a href="https://www.primeintellect.ai/blog/on-the-nature-of-the-swarm" target="_blank">On the Nature of the Swarm</a> by Konstantin Dunas</li>
-            <li><a href="https://people.kernel.org/monsieuricon/creepy-crawlies" target="_blank">Creepy Crawlies</a> by Konstantin Ryabitsev</li>
-            <li><a href="https://bchess.github.io/k8s-1m/" target="_blank">k8s-1m</a> by Ben Chess</li>
-        </ul>
-        <p>---</p>
-	    <ContactCard />
-	</div>
-</Layout>
+<style is:global>
+	@font-face {
+		font-family: "Lora";
+		src: url("/font/Lora-Variable.ttf") format("truetype");
+		font-weight: 400 700;
+		font-display: swap;
+	}
+
+	:root {
+		--background-color: #faf3e3;
+		--p-color: #46677e;
+		--pa-color: #a35a5e;
+		--h2-color: #557664;
+	}
+
+	[data-theme="dark"] {
+		--background-color: #111217;
+		--p-color: #bebebe;
+		--pa-color: #838080;
+		--h2-color: #dadada;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		font-family: "Lora", serif;
+	}
+
+	html {
+		background-color: var(--background-color);
+		color: var(--p-color);
+		line-height: 1.5;
+		overscroll-behavior-y: none;
+		transition: background-color 0.25s ease;
+		-webkit-text-size-adjust: 100%;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		width: 80%;
+		max-width: 550px;
+		margin: 0 auto;
+		padding-top: 1rem;
+	}
+
+	header {
+		display: flex;
+		margin-top: 0.5rem;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 700;
+	}
+
+	button {
+		font: inherit;
+		color: inherit;
+		background: transparent;
+		border: 0;
+		cursor: pointer;
+		transition: color 0.4s ease;
+	}
+
+	button:hover {
+		color: var(--pa-color);
+		text-decoration: underline;
+	}
+
+	button:focus-visible {
+		outline: 2px solid var(--h2-color);
+		outline-offset: 2px;
+	}
+
+	main {
+		display: grid;
+		gap: 1rem;
+		margin: 1.5rem 0 3rem;
+	}
+
+	h2 {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	a {
+		color: var(--pa-color);
+		text-decoration: none;
+		transition: color 0.4s ease;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	.contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+</style>
